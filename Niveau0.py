@@ -1,0 +1,31 @@
+import pandas as pd
+from pathlib import Path
+from zipfile import ZipFile
+
+
+def niveau0_avec_pd():
+    
+    usr = input("Voulez vous ouvrir medoc2026 ou plutot medocs: ")
+   
+    if str(usr) == "medoc2026": 
+        medocs_zip = Path('./Cahier_des_charges_et_données/mouvements_medocs_2026.zip')
+        nom_fichier = 'mvtpdt_2026.csv'            
+
+    elif str(usr) == "medocs":
+        medocs_zip = Path('./Cahier_des_charges_et_données/medocs_mouvements.zip')   
+        nom_fichier= 'mvtpdt.csv'
+    
+    else: 
+         print("???")
+         return
+
+    with ZipFile(medocs_zip, 'r' ) as zip : 
+        with zip.open(nom_fichier , 'r') as fichier :
+            lecture= pd.read_csv(fichier , sep = ";" )
+            print(lecture)
+
+#on va dire que ya moins de 1% d'erreur 
+
+niveau0_avec_pd()
+
+def niveau0_standard():
