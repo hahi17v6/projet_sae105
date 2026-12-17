@@ -25,6 +25,7 @@ def niveau0_avec_pd():
         with zip.open(nom_fichier , 'r') as fichier :
             lecture= pd.read_csv(fichier , sep = ";" )
             print(lecture)
+        return lecture
 
 
 #on va dire que ya moins de 1% d'erreur 
@@ -61,11 +62,7 @@ def niveau0_standard():
 
             for csv in lecture:
                 print(csv)
-
-
-
-
-niveau0_standard()
+            return lecture
 
 
 
