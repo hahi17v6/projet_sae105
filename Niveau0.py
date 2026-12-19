@@ -50,22 +50,18 @@ def niveau0_standard():
 
         # zip.open permet d'ouvrir directement le csv dans le zip
         with archive.open(nom_fichier) as fichier:
-            f = io.TextIOWrapper(fichier, encoding='utf-8')  # essaie 'latin-1' si erreur
+            f = io.TextIOWrapper(fichier, encoding='utf-8')  
             # lecture permet de parcourir les lignes
             # delimiter indique les colonnes sont séparées par des points-vergules
             lecture = csv.DictReader(f, delimiter=";")
 
             # affiche le type de l'objet
-            print(type(lecture))
 
             donnees = []
             for ligne in lecture:
                 donnees.append(ligne)
 
     # affiche seulement la taille et les premières lignes (pas tout le fichier)
-    print(len(donnees), "n de lignes total")
-    for ligne in donnees[:5]:
-        print(ligne)
 
     return donnees
 

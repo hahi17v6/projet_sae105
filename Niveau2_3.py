@@ -19,7 +19,6 @@ def niveau2_3_savoir_qui_est_quoi():
     })
     print(tableau)
 
-niveau2_3_savoir_qui_est_quoi()
 #dispensation: c'est l8 donc : 7
 #tranfert : c'est l18 donc : 30
 #perte : cest l14 donc : 21
@@ -48,21 +47,6 @@ def niveau2_3():
 niveau2_3()
 
 
-
-
-
-
-
-
-
-
-
-
-    #il faut un interface pour finir sinon c'est mort 
-    interface = resultat.style.bar().to_html()
-
-    with open("interface", "w", encoding="utf-8") as fichier:
-        fichier.write(interface)
 
 
 
