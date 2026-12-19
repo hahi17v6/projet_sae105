@@ -2,7 +2,7 @@
 import matplotlib.pyplot as plt
 from Niveau0 import niveau0_standard
 
-# Ouvrir le fichier csv
+# recuperer les données relever en niveau0
 donnees = niveau0_standard()
 
 # somme: enregistre la quantitié de chaque magasin

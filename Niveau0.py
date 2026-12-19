@@ -69,6 +69,3 @@ def niveau0_standard():
 
     return donnees
 
-
-if __name__ == "__main__":
-    donnees = niveau0_standard()
