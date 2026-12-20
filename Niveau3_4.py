@@ -11,7 +11,7 @@ tableau_csv["DATEMVT"] = pd.to_datetime(tableau_csv["DATEMVT"], format="%d/%m/%Y
 tableau_csv["jour"] = tableau_csv["DATEMVT"].dt.day_name()
 
 # Garder les lignes qui respecte les conditions suiventes
-tableau_csv = tableau_csv[(tableau_csv["SERVICE"] != -1) & (tableau_csv["QUANTITE"] != 0)]
+tableau_csv = tableau_csv[(tableau_csv["SERVICE"] != str(-1)) & (tableau_csv["QUANTITE"] != 0)]
 
 # Prix de chaque ligne
 tableau_csv["prix_unitaire"] = tableau_csv["VALHT"] / tableau_csv["QUANTITE"]
