@@ -22,7 +22,7 @@ def niveau0_avec_pd():
 
     with ZipFile(medocs_zip, 'r' ) as zip : 
         with zip.open(nom_fichier , 'r') as fichier :
-            lecture= pd.read_csv(fichier , sep = ";" )
+            lecture= pd.read_csv(fichier , sep = ";", decimal=",", low_memory=False )
             print(lecture)
         return lecture
 
