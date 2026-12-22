@@ -7,6 +7,7 @@ import io
 
 usr = input("Voulez vous ouvrir medoc2026 ou plutot medocs: ")
 
+# ouverture du fichier
 def niveau0_avec_pd():   
     if str(usr) == "medoc2026": 
         medocs_zip = Path('./Cahier_des_charges_et_données/mouvements_medocs_2026.zip')

@@ -1,7 +1,7 @@
 from Niveau0 import niveau0_standard
 import matplotlib.pyplot as plt
 
-
+#Proportion du total de valeur par type service
 def Niveau4_3():
     donnees = niveau0_standard()
     service= ['4205', '0807', '1505', '2235', '1606', '4104', '1097', '4116', '4103', '0027' ]

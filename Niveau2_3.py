@@ -30,7 +30,7 @@ def niveau2_3_savoir_qui_est_quoi():
 
 
 
-
+#La proportion de mouvements par type
 def niveau2_3():
     affichage = niveau0_avec_pd()
     typemvt = affichage.loc[: ,"TYPEMVT"]

@@ -2,60 +2,63 @@
 import matplotlib.pyplot as plt
 from Niveau0 import niveau0_standard
 
-# recuperer les données relever en niveau0
-donnees = niveau0_standard()
 
-# somme: enregistre la quantitié de chaque magasin
-# comptage: enregistre la quantité de mouvements de chaque magasin
-somme = {}
-comptage = {}
+#La quantité moyenne des mouvements de médicaments par magasin
+def niveau1_1():
+    # recuperer les données relever en niveau0
+    donnees = niveau0_standard()
 
-# parcourir les lignes du fichier
-for ligne in donnees:
+    # somme: enregistre la quantitié de chaque magasin
+    # comptage: enregistre la quantité de mouvements de chaque magasin
+    somme = {}
+    comptage = {}
 
-    # ligne["MAGASIN"]: récupère le numéro du magasin
-    magasin = ligne["MAGASIN"]
+    # parcourir les lignes du fichier
+    for ligne in donnees:
 
-    # ligne["QUANTITE"]: récupère la quantité.
-    quantite = float(ligne["QUANTITE"].replace(",", "."))
+        # ligne["MAGASIN"]: récupère le numéro du magasin
+        magasin = ligne["MAGASIN"]
 
-    if magasin not in somme:
-        somme[magasin] = 0
-        comptage[magasin] = 0
+        # ligne["QUANTITE"]: récupère la quantité.
+        quantite = float(ligne["QUANTITE"].replace(",", "."))
 
-    # ajouter la quantité au total du magasin
-    somme[magasin] += quantite
+        if magasin not in somme:
+            somme[magasin] = 0
+            comptage[magasin] = 0
 
-    # ajouter un mouvement au compteur
-    comptage[magasin] += 1
+        # ajouter la quantité au total du magasin
+        somme[magasin] += quantite
 
-# Calculer la moyenne pour chaque magasin
-MOYENNE = {}
+        # ajouter un mouvement au compteur
+        comptage[magasin] += 1
 
-for magasin in somme:
-    MOYENNE[magasin] = somme[magasin] / comptage[magasin]
+    # Calculer la moyenne pour chaque magasin
+    MOYENNE = {}
 
-# Préparer les données pour le graphique
-MAGASIN = list(MOYENNE.keys())
-QUANTITES = list(MOYENNE.values())
-# afficher les moyennes calculées
-print(MOYENNE)
+    for magasin in somme:
+        MOYENNE[magasin] = somme[magasin] / comptage[magasin]
 
-# Tracer un diagramme en barres, les magasins en abscisse et la quantité moyenne en ordonnée
-# color="blue": choisir la couleur bleue
-plt.bar(MAGASIN, QUANTITES, color="blue")
+    # Préparer les données pour le graphique
+    MAGASIN = list(MOYENNE.keys())
+    QUANTITES = list(MOYENNE.values())
+    # afficher les moyennes calculées
+    print(MOYENNE)
 
-# Ajouter un titre au graphique
-plt.title("Quantité moyenne par mouvement et par magasin")
+    # Tracer un diagramme en barres, les magasins en abscisse et la quantité moyenne en ordonnée
+    # color="blue": choisir la couleur bleue
+    plt.bar(MAGASIN, QUANTITES, color="blue")
 
-# Ajouter le nom de l'axe horizontal (X)
-plt.xlabel("MAGASIN")
+    # Ajouter un titre au graphique
+    plt.title("Quantité moyenne par mouvement et par magasin")
 
-# Ajouter le nom de l'axe vertical (Y)
-plt.ylabel("Quantité moyenne")
+    # Ajouter le nom de l'axe horizontal (X)
+    plt.xlabel("MAGASIN")
 
-# Afficher une grille pour faciliter la lecture du graphique
-plt.grid(axis="y")
+    # Ajouter le nom de l'axe vertical (Y)
+    plt.ylabel("Quantité moyenne")
 
-# afficher le résultat final
-plt.show()
+    # Afficher une grille pour faciliter la lecture du graphique
+    plt.grid(axis="y")
+
+    # afficher le résultat final
+    plt.show()
