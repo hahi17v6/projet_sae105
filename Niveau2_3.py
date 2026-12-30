@@ -41,12 +41,10 @@ def niveau2_3():
         type_pourcent = int (100 * (typemvt == code).sum() / len(typemvt))
         type_pourcent = str(type_pourcent) + "%"
         print(mouvement , type_pourcent)
-        resultat.append({"mouvement": mouvement, "pourcentage": type_pourcent})    
+        type_pourcent = int(type_pourcent.replace("%" , " "))
+        resultat.append({"mouvement": mouvement, "pourcentage":type_pourcent})    
     df = pd.DataFrame(resultat)
-
-niveau2_3()
-
-
+    df.plot(kind="bar", x="mouvement", y="pourcentage", color="red", title="Proportion de mouvements par type de mouvement", legend=False).figure.savefig("niveau2_3.pdf", bbox_inches="tight")
 
 
 

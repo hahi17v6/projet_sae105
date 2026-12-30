@@ -27,3 +27,6 @@ def niveau3_4() :
 
     # affiche un tableu croisé
     print(quatres_1er_services.pivot_table(index="SERVICE", columns="jour", values="prix_unitaire", aggfunc="mean"))
+    quatres_1er_services.pivot_table(index="jour", columns="SERVICE", values="prix_unitaire", aggfunc="mean").reindex(["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]).set_axis(["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"]).plot(title="Prix moyen par jour de la semaine pour les 4 principaux services").figure.savefig("niveau3_4.pdf", bbox_inches="tight")
+    
+    

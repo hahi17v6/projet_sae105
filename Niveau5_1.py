@@ -33,4 +33,3 @@ def niveau5_1():
     print(type_par_an)
 
 
-niveau5_1()
